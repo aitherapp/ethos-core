@@ -111,6 +111,16 @@ const playReceiveSound = () => playNote(600, 0.15);
 
 const ABOUT_CHANGELOG = [
   {
+    version: '3.2.12',
+    title: 'Security: Transitive Dep Pins',
+    date: '2026-10-17',
+    changes: [
+      'Pinned source-map-js to 1.2.2 and sharp to 0.35.5 (via Workers overrides) to clear Dependabot high alerts.',
+      'Removed unused gh-pages dependency so deploy goes only through GitHub Actions (also drops the unpatched braces chain).',
+      'Bumped the app, service-worker, and widget.js?v= cache keys for this release.',
+    ],
+  },
+  {
     version: '3.2.11',
     title: 'Biweekly Canary Cadence',
     date: '2026-10-17',
