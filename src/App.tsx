@@ -111,6 +111,16 @@ const playReceiveSound = () => playNote(600, 0.15);
 
 const ABOUT_CHANGELOG = [
   {
+    version: '3.2.11',
+    title: 'Biweekly Canary Cadence',
+    date: '2026-10-17',
+    changes: [
+      'Changed the public warrant canary update cadence from weekly to every 14 days.',
+      'Updated the canary statement date and expected next update (2026-10-31).',
+      'Bumped the app, service-worker, and widget.js?v= cache keys so browsers fetch the refreshed canary.',
+    ],
+  },
+  {
     version: '3.2.10',
     title: 'Security Deps & Warrant Canary',
     date: '2026-10-02',

@@ -49,18 +49,25 @@ grep -rn "3\.1\.98" src/version.ts public/sw.js index.html package.json README.m
 
 ---
 
-## 2. Update the canary file (weekly — part of every regular deploy)
+## 2. Update the canary file (every 14 days — when due)
 
 File: `public/trust/canary.txt`
 
+- Required when the canary is **due**: `Expected next update` has passed (or
+  you are past statement date + 14 days).
+- Optional on unrelated feature/hotfix deploys if the canary is still within
+  its 14-day window.
 - `Statement date:` → today's date (YYYY-MM-DD)
-- `Expected next update:` → today + 7 days (weekly cadence)
-- Do **not** weaken the wording — only the two dates change.
+- `Expected next update:` → today + 14 days
+- Do **not** weaken the wording — only the two dates (and cadence line, if
+  ever needed) change.
 - The SHA-256 of this file is recorded in the release receipt, so it must be
-  updated *before* `npm run build:release` runs.
+  updated *before* `npm run build:release` runs whenever you change it.
+- If you change the canary file, also bump cache version touchpoints so
+  clients fetch the new text.
 
 > Cadence reminder: if `Expected next update` has passed, the canary is "late"
-> and users are told to pause. Treat the weekly bump as mandatory.
+> and users are told to pause. Treat the biweekly bump as mandatory when due.
 
 ---
 
@@ -153,7 +160,7 @@ npm run build:release   # builds + writes trust/release-manifest.json + SHA256SU
 - [ ] `public/sw.js` `CACHE_NAME` bumped
 - [ ] `index.html` manifest `?v=` bumped
 - [ ] `README.md` embed `widget.js?v=` bumped
-- [ ] `public/trust/canary.txt` dates bumped (weekly)
+- [ ] `public/trust/canary.txt` dates bumped if due (every 14 days)
 - [ ] `ABOUT_CHANGELOG` has a new top entry
 - [ ] `README.md` Changelog has a new top entry
 - [ ] `lint` + `test` + `build` green

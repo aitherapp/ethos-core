@@ -30,7 +30,7 @@ Add the following script tag before the closing `</body>` tag of your site:
 
 ```html
 <script 
-  src="https://aitherapp.github.io/ethos/widget.js?v=3.2.10" 
+  src="https://aitherapp.github.io/ethos/widget.js?v=3.2.11" 
   data-owner-ticket="YOUR_ETHOS_NODE_TICKET_HERE"
   data-title="Support & Feedback"
   data-greeting="Hello! How can we help you today?"
@@ -271,7 +271,7 @@ Advanced users can add their own relay to reduce dependence on public relays, bu
 
 ETHOS should be judged by verifiable artifacts, not by trust-us marketing. Public users can inspect:
 
-- [`/trust/canary.txt`](public/trust/canary.txt): weekly warrant canary.
+- [`/trust/canary.txt`](public/trust/canary.txt): warrant canary (every 14 days).
 - [`/trust/canary-policy.md`](public/trust/canary-policy.md): what the canary means and what it cannot prove.
 - [`/trust/cryptographic-design.md`](public/trust/cryptographic-design.md): public cryptographic design goals, relay limits, local-data limits, and audit status.
 - [`/trust/reproducible-builds.md`](public/trust/reproducible-builds.md): how release receipts and GitHub artifact attestations are checked.
@@ -355,6 +355,11 @@ Staging builds intentionally use `npm run build` and do not create release recei
 - WebRTC data channels
 
 ## Changelog
+### v3.2.11 – Biweekly Canary Cadence (2026-10-17)
+- Changed the public warrant canary update cadence from weekly to every 14 days.
+- Updated the canary statement date and expected next update (`2026-10-31`).
+- Bumped the app, service-worker, and `widget.js?v=` cache keys so browsers fetch the refreshed canary.
+
 ### v3.2.10 – Security Deps & Warrant Canary (2026-10-02)
 - Upgraded wrangler to 4.147.0 in `push-gateway/` and `relay/` so lockfiles pull undici 7.29.1 (fixes Dependabot alerts 22/23 — TLS certificate validation bypass).
 - Refreshed `public/trust/canary.txt` statement date to 2026-10-02 and expected next update to 2026-10-09 (weekly warrant canary cadence).
