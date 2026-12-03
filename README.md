@@ -30,7 +30,7 @@ Add the following script tag before the closing `</body>` tag of your site:
 
 ```html
 <script 
-  src="https://aitherapp.github.io/ethos/widget.js?v=3.2.12" 
+  src="https://aitherapp.github.io/ethos/widget.js?v=3.2.13" 
   data-owner-ticket="YOUR_ETHOS_NODE_TICKET_HERE"
   data-title="Support & Feedback"
   data-greeting="Hello! How can we help you today?"
@@ -355,6 +355,10 @@ Staging builds intentionally use `npm run build` and do not create release recei
 - WebRTC data channels
 
 ## Changelog
+### v3.2.13 – Warrant Canary Update (2026-12-03)
+- Updated the public warrant canary statement and expected next update (2026-12-17, every 14 days).
+- Bumped the app, service-worker, and `widget.js?v=` cache keys so browsers fetch the refreshed canary.
+
 ### v3.2.12 – Security: Transitive Dep Pins (2026-10-17)
 - Override `source-map-js` to 1.2.2 (Dependabot alert #25 — event-loop DoS via indexed source-map offsets).
 - Override `sharp` to 0.35.5 in `push-gateway/` and `relay/` (alerts #26/#27 — librsvg CVE-2026-96889 via wrangler/miniflare).

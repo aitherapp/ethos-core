@@ -111,6 +111,15 @@ const playReceiveSound = () => playNote(600, 0.15);
 
 const ABOUT_CHANGELOG = [
   {
+    version: '3.2.13',
+    title: 'Warrant Canary Update',
+    date: '2026-12-03',
+    changes: [
+      'Updated the public warrant canary statement and expected next update (2026-12-17, every 14 days).',
+      'Bumped the app, service-worker, and widget.js?v= cache keys so browsers fetch the refreshed canary.',
+    ],
+  },
+  {
     version: '3.2.12',
     title: 'Security: Transitive Dep Pins',
     date: '2026-10-17',

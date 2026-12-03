@@ -1,7 +1,7 @@
 ETHOS Warrant Canary
 
-Statement date: 2026-10-17
-Expected next update: 2026-10-31
+Statement date: 2026-12-03
+Expected next update: 2026-12-17
 Update cadence: Every 14 days
 
 ETHOS has not been compelled by any government,
